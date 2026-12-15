@@ -71,7 +71,7 @@ $csrfToken = auth_csrf_token();
         <?php if ($complaint !== null): ?>
             <section class="card border-0 shadow-sm mb-3" aria-labelledby="ticket-title">
                 <div class="card-body">
-                    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3"><div><p class="small text-secondary mb-1">Ticket <?= htmlspecialchars($complaint['ticket_code'], ENT_QUOTES, 'UTF-8') ?></p><h2 id="ticket-title" class="h4 mb-0"><?= htmlspecialchars($complaint['title'], ENT_QUOTES, 'UTF-8') ?></h2></div><span class="badge text-bg-primary align-self-start"><?= htmlspecialchars(ucfirst($complaint['status']), ENT_QUOTES, 'UTF-8') ?></span></div>
+                    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3"><div><p class="small text-secondary mb-1">Ticket <?= htmlspecialchars($complaint['ticket_code'], ENT_QUOTES, 'UTF-8') ?></p><h2 id="ticket-title" class="h4 mb-0"><?= htmlspecialchars($complaint['title'], ENT_QUOTES, 'UTF-8') ?></h2></div><span class="badge align-self-start <?= $complaint['status'] === 'menunggu' ? 'text-bg-danger' : ($complaint['status'] === 'diproses' ? 'text-bg-warning' : 'text-bg-success') ?>"><?= htmlspecialchars(ucfirst($complaint['status']), ENT_QUOTES, 'UTF-8') ?></span></div>
                     <dl class="row mb-0">
                         <dt class="col-5 col-sm-4">Category</dt><dd class="col-7 col-sm-8"><?= htmlspecialchars($complaint['category_name'], ENT_QUOTES, 'UTF-8') ?></dd>
                         <dt class="col-5 col-sm-4">Submitted</dt><dd class="col-7 col-sm-8"><?= htmlspecialchars($complaint['created_at'], ENT_QUOTES, 'UTF-8') ?></dd>

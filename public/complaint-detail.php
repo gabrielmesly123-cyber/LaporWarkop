@@ -101,7 +101,7 @@ require __DIR__ . '/../app/Views/partials/management-header.php';
     <dl class="row mb-0">
         <dt class="col-sm-3">Type</dt><dd class="col-sm-9"><?= htmlspecialchars(ucfirst($complaint['type']), ENT_QUOTES, 'UTF-8') ?></dd>
         <dt class="col-sm-3">Category</dt><dd class="col-sm-9"><?= htmlspecialchars($complaint['category_name'], ENT_QUOTES, 'UTF-8') ?></dd>
-        <dt class="col-sm-3">Status</dt><dd class="col-sm-9"><?= htmlspecialchars(ucfirst($complaint['status']), ENT_QUOTES, 'UTF-8') ?></dd>
+        <dt class="col-sm-3">Status</dt><dd class="col-sm-9"><span class="badge <?= $complaint['status'] === 'menunggu' ? 'text-bg-danger' : ($complaint['status'] === 'diproses' ? 'text-bg-warning' : 'text-bg-success') ?>"><?= htmlspecialchars(ucfirst($complaint['status']), ENT_QUOTES, 'UTF-8') ?></span></dd>
         <dt class="col-sm-3">Submitted</dt><dd class="col-sm-9"><?= htmlspecialchars($complaint['created_at'], ENT_QUOTES, 'UTF-8') ?></dd>
         <dt class="col-sm-3">Description</dt><dd class="col-sm-9 text-break"><?= nl2br(htmlspecialchars($complaint['message'], ENT_QUOTES, 'UTF-8')) ?></dd>
     </dl>

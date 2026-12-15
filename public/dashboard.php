@@ -54,7 +54,7 @@ require __DIR__ . '/../app/Views/partials/management-header.php';
                     <td class="font-monospace text-nowrap"><?= htmlspecialchars($complaint['ticket_code'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td><?= htmlspecialchars($complaint['title'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td><?= htmlspecialchars($complaint['category_name'], ENT_QUOTES, 'UTF-8') ?></td>
-                    <td><span class="badge text-bg-secondary"><?= htmlspecialchars(ucfirst($complaint['status']), ENT_QUOTES, 'UTF-8') ?></span></td>
+                    <td><span class="badge <?= $complaint['status'] === 'menunggu' ? 'text-bg-danger' : ($complaint['status'] === 'diproses' ? 'text-bg-warning' : 'text-bg-success') ?>"><?= htmlspecialchars(ucfirst($complaint['status']), ENT_QUOTES, 'UTF-8') ?></span></td>
                     <td class="text-nowrap"><?= htmlspecialchars($complaint['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td><a class="btn btn-sm btn-outline-primary" href="complaint-detail.php?id=<?= (int) $complaint['id'] ?>">Open</a></td>
                 </tr>

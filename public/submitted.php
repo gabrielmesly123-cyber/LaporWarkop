@@ -5,6 +5,7 @@ require_once __DIR__ . '/../app/Services/Auth.php';
 auth_start_session();
 $ticketCode = $_SESSION['submission_ticket_code'] ?? null;
 unset($_SESSION['submission_ticket_code']);
+$csrfToken = auth_csrf_token();
 
 if (!is_string($ticketCode) || !preg_match('/^[A-F0-9]{20}$/', $ticketCode)) {
     header('Location: submit.php');
@@ -27,7 +28,14 @@ if (!is_string($ticketCode) || !preg_match('/^[A-F0-9]{20}$/', $ticketCode)) {
             <h1 class="h3">Thank you for your feedback</h1>
             <p class="text-secondary">Your submission was received. Keep this ticket code to track its status.</p>
             <p class="fs-4 fw-bold font-monospace user-select-all" aria-label="Your ticket code"><?= htmlspecialchars($ticketCode, ENT_QUOTES, 'UTF-8') ?></p>
-            <div class="d-flex flex-column flex-sm-row justify-content-center gap-2"><a class="btn btn-primary" href="track.php">Track this ticket</a><a class="btn btn-outline-secondary" href="submit.php">Send another</a></div>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                <form method="post" action="track.php" class="m-0">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden" name="ticket_code" value="<?= htmlspecialchars($ticketCode, ENT_QUOTES, 'UTF-8') ?>">
+                    <button class="btn btn-primary" type="submit">Track this ticket</button>
+                </form>
+                <a class="btn btn-outline-secondary" href="submit.php">Send another</a>
+            </div>
         </div>
     </section>
 </main>

@@ -61,6 +61,8 @@ CREATE TABLE IF NOT EXISTS responses (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO categories (name) VALUES
+    ('Fasilitas'),
+    ('Kualitas Makanan'),
     ('Pelayanan'),
     ('Kualitas Minuman'),
     ('Kebersihan');
